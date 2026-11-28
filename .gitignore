@@ -1,0 +1,8 @@
+node_modules
+dist
+__pycache__
+*.log
+.DS_Store
+# Nguồn dữ liệu gốc (Excel) không đưa lên repo; web chạy từ src/data/database.json
+*.xlsx
+~$*.xlsx

@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Be Vietnam Pro', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom animations for 2D RPG Map & Cards */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 56, 30, 0.4); }
+  50% { box-shadow: 0 0 20px 6px rgba(217, 56, 30, 0.25); }
+}
+
+@keyframes sakuraFall {
+  0% { transform: translateY(-10%) translateX(0) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.8; }
+  100% { transform: translateY(110%) translateX(40px) rotate(360deg); opacity: 0; }
+}
+
+.animate-float {
+  animation: floatSlow 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.4s infinite;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle Japanese Seigaiha / Washi pattern overlay */
+.washi-pattern {
+  background-image: radial-gradient(rgba(217, 56, 30, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes gateWalkIn { 0% { opacity:0; transform: translateY(-14px) scale(.3);} 100% { opacity:1; transform: translateY(0) scale(1);} }
+@keyframes bob { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-9px);} }
+@keyframes fadeUp { 0% { opacity:0; transform: translateY(14px);} 100% { opacity:1; transform: translateY(0);} }
+@keyframes bookOpen { 0% { opacity:0; transform: rotateX(16deg) scale(.75);} 100% { opacity:1; transform: rotateX(16deg) scale(1);} }
