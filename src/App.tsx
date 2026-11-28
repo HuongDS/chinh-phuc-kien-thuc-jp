@@ -57,19 +57,19 @@ export function App() {
     <div className="min-h-screen flex flex-col washi-pattern">
       {/* Sticky Japanese + FPTU Top Navigation */}
       <header className="sticky top-0 z-40 backdrop-blur-md bg-[#FAF8F5]/90 dark:bg-[#0F141C]/90 border-b border-stone-200/80 dark:border-stone-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1 sm:gap-4">
           {/* Brand Logo */}
           <div
             onClick={() => {
               setActiveTab("story");
               setSelectedChapterId(null);
             }}
-            className="flex items-center gap-3 cursor-pointer group"
+            className="flex items-center gap-1.5 sm:gap-3 cursor-pointer group"
           >
-            <ToriiGateSvg className="w-10 h-10 shrink-0 group-hover:scale-105 transition-transform" />
+            <ToriiGateSvg className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 group-hover:scale-105 transition-transform" />
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-black text-base sm:text-lg tracking-tight text-stone-900 dark:text-white">
+                <span className="hidden sm:inline font-black text-base sm:text-lg tracking-tight text-stone-900 dark:text-white">
                   CHINH PHỤC NHẬT BẢN
                 </span>
                 <span className="px-2 py-0.5 rounded-md bg-[#F27024] text-white font-black text-[10px] uppercase">
@@ -83,19 +83,19 @@ export function App() {
           <nav className="flex items-center gap-1 sm:gap-2">
             <button
               onClick={() => setActiveTab("story")}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
                 activeTab === "story"
                   ? "bg-[#D9381E] text-white shadow-sm"
                   : "text-stone-600 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800"
               }`}
             >
               <Map className="w-4 h-4" />
-              <span>Chinh Phục</span>
+              <span className="hidden md:inline">Chinh Phục</span>
             </button>
 
             <button
               onClick={() => setActiveTab("flashcards")}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
                 activeTab === "flashcards"
                   ? "bg-[#D9381E] text-white shadow-sm"
                   : "text-stone-600 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800"
@@ -107,7 +107,7 @@ export function App() {
 
             <button
               onClick={() => setActiveTab("exam")}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
                 activeTab === "exam"
                   ? "bg-[#D9381E] text-white shadow-sm"
                   : "text-stone-600 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800"
@@ -119,7 +119,7 @@ export function App() {
 
             <button
               onClick={() => setActiveTab("explorer")}
-              className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+              className={`relative inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
                 activeTab === "explorer"
                   ? "bg-[#D9381E] text-white shadow-sm"
                   : "text-stone-600 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800"
@@ -136,7 +136,7 @@ export function App() {
           </nav>
 
           {/* Theme & Reset Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <button
               onClick={() => { const m = !muted; sfx.setMuted(m); setMuted(m); if (!m) sfx.correct(); }}
               className="p-2 rounded-xl border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 transition cursor-pointer"
@@ -158,7 +158,7 @@ export function App() {
                   resetAllProgress();
                 }
               }}
-              className="p-2 rounded-xl border border-stone-200 dark:border-stone-700 text-stone-400 hover:text-red-500 transition cursor-pointer"
+              className="hidden sm:inline-flex p-2 rounded-xl border border-stone-200 dark:border-stone-700 text-stone-400 hover:text-red-500 transition cursor-pointer"
               title="Đặt lại tiến độ"
             >
               <RotateCcw className="w-4 h-4" />

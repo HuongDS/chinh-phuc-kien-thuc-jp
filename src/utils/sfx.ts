@@ -80,6 +80,15 @@ export const sfx = {
     }
     burst(c, t + 0.31, 0.09, 'highpass', 3500, 2500, 0.03, 0.5);
   },
+  // flashcard flip: crisp plastic "tak-ting", clearly different from the soft paper rustle
+  cardFlip() {
+    const c = ac(); if (!c) return;
+    const t = c.currentTime;
+    burst(c, t, 0.05, 'highpass', 5000, 3500, 0.22, 0.8);
+    tone(c, t, 420, 900, 0.07, 'square', 0.07);
+    tone(c, t + 0.075, 1320, 1320, 0.16, 'triangle', 0.12);
+    tone(c, t + 0.075, 1980, 1980, 0.1, 'sine', 0.05);
+  },
   paper() {
     const c = ac(); if (!c) return;
     const t = c.currentTime;

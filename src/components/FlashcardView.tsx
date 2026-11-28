@@ -54,6 +54,7 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.code === 'Space') {
         e.preventDefault();
+        sfx.cardFlip();
         setIsFlipped((f) => !f);
       } else if (e.code === 'ArrowRight') {
         setIsFlipped(false);
@@ -155,7 +156,7 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
       ) : (
         <div className="space-y-5">
           <div
-            onClick={() => { sfx.flip(); setIsFlipped((f) => !f); }}
+            onClick={() => { sfx.cardFlip(); setIsFlipped((f) => !f); }}
             className="relative min-h-[340px] sm:min-h-[380px] rounded-3xl bg-white dark:bg-[#161D27] border-2 border-stone-200 dark:border-stone-800 hover:border-[#D9381E]/50 shadow-xl p-6 sm:p-10 flex flex-col justify-between cursor-pointer transition-all select-none"
           >
             {/* Card Top Bar */}
